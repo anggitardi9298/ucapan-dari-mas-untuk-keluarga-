@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta Untuk Keluarga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #1a2a6c;
+            --gold: #b8860b;
+            --white: #ffffff;
+            --bg: #f4f7f6;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- LOGIN PAGE --- */
+        #login-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--navy);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100;
+            color: var(--white);
+            transition: 0.8s;
+        }
+
+        .login-box {
+            text-align: center; width: 85%; max-width: 350px;
+            padding: 40px; border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+        }
+
+        input {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            border: none; border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            color: white; border: 1px solid rgba(255,255,255,0.3);
+            box-sizing: border-box;
+        }
+
+        .btn-gold {
+            background: var(--gold); color: white;
+            border: none; padding: 12px; width: 100%;
+            cursor: pointer; font-weight: 600; text-transform: uppercase;
+            border-radius: 5px;
+        }
+
+        /* --- CONTENT CARD --- */
+        #main-content {
+            display: none; opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            max-width: 600px; width: 92%;
+            background: var(--white);
+            padding: 50px 35px; text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--gold);
+            margin: 20px;
+        }
+
+        .show { display: block !important; opacity: 1 !important; transform: translateY(0) !important; }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 5px; }
+        #personal-greeting { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.2rem; font-style: italic; margin-bottom: 20px; }
+        
+        #personal-message { 
+            font-size: 1rem; 
+            line-height: 1.8; 
+            color: #333; 
+            text-align: left; 
+            white-space: pre-line; 
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .divider { height: 1px; width: 60px; background: #ddd; margin: 25px auto; }
+        
+        /* Custom Scrollbar */
+        #personal-message::-webkit-scrollbar { width: 5px; }
+        #personal-message::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="login-box">
+            <h2 style="font-family: 'Playfair Display', serif;">Privat Keluarga</h2>
+            <p style="font-size: 13px; color: #ccc; margin-bottom: 20px;">Silakan login untuk membaca pesan</p>
+            <input type="text" id="user" placeholder="Username (ayah/mama/adek)">
+            <input type="password" id="pass" placeholder="Password">
+            <button class="btn-gold" onclick="openGift()">Buka Surat</button>
+            <p id="err" style="color:#ff7675; font-size:12px; margin-top:15px; display:none;">Kombinasi salah.</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <span style="letter-spacing: 3px; font-size: 11px; color: var(--gold);">SURAT DARI MAS</span>
+        <h1 id="main-title">Selamat Bertambah Usia</h1>
+        <div id="personal-greeting"></div>
+        <div class="divider"></div>
+        <div id="personal-message"></div>
+        <div class="divider"></div>
+        <p style="font-weight: 600; color: var(--navy); font-size: 13px;">SAYANG SELALU ❤️</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function openGift() {
+            const u = document.getElementById('user').value.toLowerCase();
+            const p = document.getElementById('pass').value;
+            
+            const data = {
+                "ayah": { 
+                    pw: "hebat", 
+                    title: "Selamat Menambah Umur, Yah 🤍",
+                    greet: "Untuk Pahlawan Hidupku",
+                    msg: `Yah, mas mau ngomong dari hati mas. Terima kasih banyak buat Ayah yang selama ini sudah berjuang keras buat mas dan keluarga. Mas mungkin nggak selalu lihat capeknya Ayah, tapi mas tahu Ayah kerja, mikir, dan berdoa demi mas bisa hidup baik dan punya masa depan.\n\nMas masih ingat hal-hal kecil yang Ayah lakuin — nasihat Ayah, perhatian Ayah, cara Ayah peduli walau kadang nggak banyak ngomong. Itu semua mas simpan dan mas rasain sampai sekarang. Mas sadar mas belum bisa balas semua kebaikan Ayah. Maaf ya, Yah.\n\nMas cuma mau Ayah tahu, mas bangga banget punya Ayah seperti Ayah. Nggak semua orang seberuntung mas. Buat mas, Ayah itu contoh kerja keras, tanggung jawab, dan kasih sayang.\n\nDi umur Ayah yang bertambah ini, mas doain semoga Allah kasih Ayah kesehatan terus, umur yang berkah, hati yang tenang, rezeki yang lancar, dan kebahagiaan dunia akhirat. Semoga setiap keringat Ayah jadi pahala, setiap lelah Ayah diganti kebaikan oleh Allah.\n\nYah, doakan mas ya supaya bisa jadi anak yang sukses, anak yang sholeh, dan bisa bahagiain Ayah. Mas pengen suatu hari Ayah bisa senyum bangga lihat mas berhasil. Mas janji akan berusaha sekuat mas.\n\nI love you, Ayah 🤍 Tunggu mas nanti sukses ya, Yah. Mas pengen balas semua perjuangan Ayah dan bikin Ayah hidup tenang.\n\nTerima kasih buat semuanya, Yah.` 
+                },
+                "mama": { 
+                    pw: "sayang", 
+                    title: "Selamat Menambah Umur, Mah 🤍",
+                    greet: "Untuk Malaikat Penjagaku",
+                    msg: `Mah, mas mau ngomong jujur dari hati mas. Terima kasih banyak buat Mamah yang sudah mengurus mas dari kecil sampai sekarang. Dari mas yang belum bisa apa-apa sampai mas bisa seperti hari ini, semua karena Mamah. Mas tahu Mamah capek, mas tahu Mamah sering mikir buat mas, walaupun mas kadang nggak sadar.\n\nTerima kasih sudah sabar banget sama mas. Mas sering salah, sering bandel, kadang bikin Mamah kepikiran. Maaf ya Mah kalau mas masih banyak kurangnya dan belum bisa jadi anak yang Mamah harapkan.\n\nMas selalu ingat perhatian Mamah — nanya mas sudah makan atau belum, ngingetin mas sholat, dan ngurus hal-hal kecil yang kadang mas anggap biasa, padahal itu tanda sayang yang besar banget. Mas mungkin jarang ngomong, tapi mas ngerasain semua itu.\n\nMas bangga banget punya Mamah seperti Mamah. Buat mas, Mamah itu orang paling kuat. Walau capek tetap senyum, walau banyak pikiran tetap mikirin anak-anaknya dulu.\n\nMas doain semoga Allah kasih Mamah kesehatan terus, umur yang berkah, hati yang tenang, dan kebahagiaan dunia akhirat. Semoga semua kebaikan dan pengorbanan Mamah dibalas pahala yang besar oleh Allah.\n\nMah, doakan mas ya supaya bisa jadi anak sukses dan sholeh. Mas pengen bikin Mamah bangga dan bahagia. Mas pengen suatu hari Mamah bisa bilang, “Itu anakku,” dengan senyum bangga.\n\nI love you, Mamah 🤍 Tunggu mas nanti sukses ya, Mah. Mas mau bahagiain Mamah dan balas semua pengorbanan Mamah.\n\nTerima kasih buat segalanya, Mah.` 
+                },
+                "adek": { 
+                    pw: "lucu", 
+                    title: "Selamat Menambah Umur, Dek 🤍",
+                    greet: "Untuk Adikku Tersayang",
+                    msg: `Dek, mas mau ngucapin selamat ulang tahun. Semoga di umur yang bertambah ini kamu jadi lebih sehat, lebih pinter, dan makin baik hatinya.\n\nMas mau bilang terima kasih juga, walaupun kamu adik, kamu sering bikin mas senyum dan semangat. Kadang kita bercanda, kadang berantem kecil, tapi buat mas kamu tetap adik yang mas sayang.\n\nMaaf ya Dek kalau mas kadang suka nyuruh-nyuruh atau bercanda berlebihan. Itu cuma karena mas peduli dan pengen kamu jadi orang yang kuat dan baik.\n\nMas doain semoga Allah jaga kamu selalu, kasih kamu kesehatan, kepintaran, dan masa depan yang bagus. Semoga kamu jadi anak yang sholeh/sholehah, nurut sama orang tua, dan bisa raih cita-cita kamu.\n\nBelajar yang rajin ya Dek, jangan gampang nyerah. Mas yakin kamu bisa jadi orang sukses nanti. Kalau kamu butuh apa-apa, cerita ke mas aja.\n\nI love you, Dek 🤍 Semoga kamu tumbuh jadi kebanggaan keluarga.` 
+                }
+            };
+
+            if(data[u] && data[u].pw === p) {
+                document.getElementById('main-title').innerText = data[u].title;
+                document.getElementById('personal-greeting').innerText = data[u].greet;
+                document.getElementById('personal-message').innerText = data[u].msg;
+                
+                document.getElementById('login-overlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-overlay').style.display = 'none';
+                    document.getElementById('main-content').classList.add('show');
+                    confetti({ particleCount: 200, spread: 90, origin: { y: 0.6 }, colors: ['#b8860b', '#1a2a6c'] });
+                }, 800);
+            } else {
+                document.getElementById('err').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
